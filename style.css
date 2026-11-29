@@ -54,6 +54,7 @@ header{
     align-items: center;
     justify-content: center;
     width: 100%;
+    z-index: 10;
 }
 
 nav {
@@ -109,7 +110,6 @@ nav>h1 {
 #page1 {
     width: 100%;
     height: 100vh;
-    padding-top: 6vw;
     background-color: #111;
     display: flex;
     flex-direction: column;
@@ -161,6 +161,54 @@ nav>h1 {
 #bottom-radius h4:nth-child(3) {
     border: none;
     padding: 0.5vw 0vw;
+}
+
+#moving-div{
+    margin-top: 0.5vw;
+    position: absolute;
+    white-space: nowrap;
+    padding: 1.5vw;
+    bottom: 1vw;
+    width: 38%;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+#moving-div #move h2{
+    font-size: 1.2vw;
+    margin: 0vw 0.4vw;
+    Display: inline-block;
+     filter: grayscale(100%);
+}
+
+#moving-div #move{
+ display: inline-block;
+ animation: move 16s linear infinite;
+}
+
+@keyframes move {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+#blur-left {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 20%;
+    background: linear-gradient(to left, transparent, #111);
+    z-index: 1;
+}
+
+#blur-right {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 20%;
+    background: linear-gradient(to right, transparent, #111);
+    z-index: 1;
 }
 
 #page2 {
