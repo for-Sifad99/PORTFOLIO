@@ -304,7 +304,7 @@ nav>h1 {
     cursor: pointer;
 }
 
-#page3-center #icon i{
+#page3-center #icon i {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -332,12 +332,12 @@ nav>h1 {
     padding: 0.6vw 1.3vw;
 }
 
-#page3-center:hover h5{
+#page3-center:hover h5 {
     opacity: 1;
     transform: translateY(0%);
 }
 
-#page3 video{
+#page3 video {
     height: 100%;
     width: 100%;
     position: absolute;
@@ -345,4 +345,87 @@ nav>h1 {
     transform: scaleX(0.7) scaleY(0.0);
     opacity: 0;
     border-radius: 1.9vw;
+}
+
+#page4 {
+    width: 100%;
+    height: 100vh;
+    background-color: #ffffff;
+    position: relative;
+    padding: 0vw 10vw 7vw;
+    display: flex;
+    justify-content: space-between;
+}
+
+#page4-left {
+    width: 40%;
+    height: 100%;
+    padding: 3vw 0vw;
+}
+
+#page4-left h2 {
+    color: #111;
+    font-size: 3.5vw;
+    font-weight: 600;
+    line-height: 3.5vw;
+}
+
+#page4-right {
+    width: 50%;
+    min-height: 100vh;
+    padding: 3vw 0vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4vw;
+}
+
+.right4-elem h4 {
+    font-size: 1.2vw;
+    font-weight: 700;
+    letter-spacing: 0.2vw;
+    text-transform: uppercase;
+    color: #616161;
+    margin-bottom: 2vw;
+}
+
+.right4-elem p {
+    color: #111;
+    font-size: 1.7vw;
+    line-height: 1.7vw;
+    font-weight: 500;
+}
+
+#page4-cardParent {
+    padding: 5vw 10vw 3vw;
+    border-bottom: 1px solid #333;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8vw;
+}
+
+#page4-card {
+    background-color: #f3f3f3;
+    border-radius: 0.3vw;
+    padding: 1.5vw 2vw;
+}
+
+#page4-card h2 {
+    color: #111;
+    font-size: 2vw;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 0.5vw;
+}
+
+#page4-card p {
+    color: #111;
+    font-size: 1vw;
+    text-transform: uppercase;
+    margin-bottom: 0.5vw;
+}
+
+#page4-card h5 {
+    color: #111;
 }
