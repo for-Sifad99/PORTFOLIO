@@ -10,8 +10,6 @@ function navAnimation() {
     });
 }
 
-navAnimation();
-
 function experienceAnimation() {
     const rightElems = document.querySelectorAll("#right-elem");
 
@@ -39,5 +37,24 @@ function experienceAnimation() {
     });
 }
 
+navAnimation();
 experienceAnimation();
+
+function animateBottomParts() {
+    gsap.utils.toArray('.btm6-parts').forEach((part) => {
+        gsap.to(part.querySelectorAll('h4'), {
+            x: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: part,
+                scroller: 'body',
+                start: 'top 60%',
+                end: 'top 10%',
+                scrub: true
+            }
+        });
+    });
+}
+
+animateBottomParts();
 
