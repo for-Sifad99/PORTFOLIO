@@ -1,3 +1,40 @@
+function locomotiveAnimation(){
+    gsap.registerPlugin(ScrollTrigger);
+
+const locoScroll = new LocomotiveScroll({
+  el: document.querySelector("#main"),
+  smooth: true,
+
+  // for tablet smooth
+  tablet: { smooth: true },
+
+  // for mobile
+  smartphone: { smooth: true }
+});
+locoScroll.on("scroll", ScrollTrigger.update);
+
+ScrollTrigger.scrollerProxy("#main", {
+  scrollTop(value) {
+    return arguments.length
+      ? locoScroll.scrollTo(value, 0, 0)
+      : locoScroll.scroll.instance.scroll.y;
+  },
+  getBoundingClientRect() {
+    return {
+      top: 0,
+      left: 0,
+      width: window.innerWidth,
+      height: window.innerHeight
+    };
+  }
+});
+
+ScrollTrigger.addEventListener("refresh", () => locoScroll.update());
+
+ScrollTrigger.refresh();
+
+}
+
 function navAnimation() {
     const nav = document.querySelector("nav");
 
@@ -37,9 +74,6 @@ function experienceAnimation() {
     });
 }
 
-navAnimation();
-experienceAnimation();
-
 function animateBottomParts() {
     gsap.utils.toArray('.btm6-parts').forEach((part) => {
         gsap.to(part.querySelectorAll('h4'), {
@@ -48,7 +82,7 @@ function animateBottomParts() {
             scrollTrigger: {
                 trigger: part,
                 scroller: 'body',
-                start: 'top 60%',
+                start: 'top 80%',
                 end: 'top 10%',
                 scrub: true
             }
@@ -56,5 +90,9 @@ function animateBottomParts() {
     });
 }
 
+
+locomotiveAnimation()
+navAnimation();
+experienceAnimation();
 animateBottomParts();
 
